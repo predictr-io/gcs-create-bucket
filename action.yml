@@ -1,0 +1,62 @@
+name: 'GCS Create Bucket'
+description: 'Create GCS buckets with support for versioning, storage classes, and access control'
+author: 'predictr-io'
+
+branding:
+  icon: 'plus-square'
+  color: 'blue'
+
+inputs:
+  # Required parameters
+  bucket-name:
+    description: 'GCS bucket name (must be globally unique and DNS-compliant)'
+    required: true
+
+  # Optional parameters
+  location:
+    description: 'Bucket location: region (e.g., "us-central1") or multi-region (e.g., "US", "EU") (default: "US")'
+    required: false
+    default: 'US'
+
+  skip-if-exists:
+    description: 'If "true", succeed without error if bucket already exists (default: "false")'
+    required: false
+    default: 'false'
+
+  storage-class:
+    description: 'Storage class: "STANDARD", "NEARLINE", "COLDLINE", or "ARCHIVE" (default: "STANDARD")'
+    required: false
+    default: 'STANDARD'
+
+  versioning:
+    description: 'Enable versioning: "true" or "false" (default: "false")'
+    required: false
+    default: 'false'
+
+  uniform-bucket-level-access:
+    description: 'Enable uniform bucket-level access: "true" or "false" (default: "true")'
+    required: false
+    default: 'true'
+
+  public-access-prevention:
+    description: 'Public access prevention: "enforced" or "inherited" (default: "enforced")'
+    required: false
+    default: 'enforced'
+
+  labels:
+    description: 'Bucket labels as JSON object (e.g., {"environment": "production", "team": "backend"})'
+    required: false
+
+outputs:
+  bucket-name:
+    description: 'Name of the created GCS bucket'
+
+  bucket-url:
+    description: 'URL of the created GCS bucket (gs://bucket-name)'
+
+  created:
+    description: 'Whether the bucket was newly created ("true") or already existed ("false")'
+
+runs:
+  using: 'node24'
+  main: 'dist/index.js'
